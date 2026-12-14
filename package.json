@@ -1,0 +1,42 @@
+{
+  "name": "jejaksehat-pws-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API JejakSehat untuk Final Project Pengembangan Web Service: Express, Sequelize, PostgreSQL, JWT access/refresh token, Swagger/OpenAPI, role-based access, dan chatbot + UI.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test tests/validation.test.js tests/security.test.js tests/chatbot.test.js tests/swagger.test.js",
+    "test:db": "node --test tests/integration.test.js",
+    "docs:build": "node scripts/build-openapi.js",
+    "seed:admin": "node seeders/adminSeeder.js",
+    "seed:demo": "node seeders/demoSeeder.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "express",
+    "sequelize",
+    "postgresql",
+    "swagger",
+    "jejaksehat",
+    "chatbot"
+  ],
+  "author": "Khoirul Arif Pratama",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.5"
+  },
+  "devDependencies": {
+    "sequelize-cli": "^6.6.2"
+  }
+}
