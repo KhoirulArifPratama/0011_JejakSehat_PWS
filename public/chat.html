@@ -4,119 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JejakSehat Assistant — asisten edukasi kesehatan keluarga dan panduan API JejakSehat.">
-  <meta name="theme-color" content="#f1ecdf">
+  <meta name="theme-color" content="#f5f2ea">
   <title>JejakSehat Assistant</title>
   <link rel="stylesheet" href="/chat.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="side-panel" aria-label="Tentang JejakSehat Assistant">
+  <div class="app">
+    <header class="topbar">
       <a class="brand" href="/" aria-label="JejakSehat API">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" fill="currentColor"/>
-          <path d="M16 8.5v15M8.5 16h15" fill="none" stroke="#f1ecdf" stroke-width="2"/>
-          <circle cx="16" cy="16" r="10.5" fill="none" stroke="#f1ecdf" stroke-width="1" opacity="0.4"/>
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="currentColor"/>
+          <path d="M14 8v12M8 14h12" fill="none" stroke="#f5f2ea" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span class="brand-text">
-          <strong class="brand-name">JejakSehat</strong>
-          <span class="brand-sub">Assistant</span>
-        </span>
+        <span class="brand-name">JejakSehat <span>Assistant</span></span>
       </a>
 
-      <p class="side-lead">Teman berpikir untuk membaca jejak kesehatan keluarga dan memandu pemakaian API JejakSehat.</p>
+      <div class="topbar-actions">
+        <span id="authStatus" class="auth-status">Mode tamu</span>
+        <button type="button" id="loginBtn" class="btn btn--primary">Masuk</button>
+        <button type="button" id="logoutBtn" class="btn btn--quiet hidden">Keluar</button>
+        <button type="button" id="clearBtn" class="btn btn--quiet" title="Hapus percakapan dan riwayat chat">Bersihkan</button>
+      </div>
+    </header>
 
-      <section class="side-section" aria-labelledby="capTitle">
-        <h2 id="capTitle" class="eyebrow">Yang bisa dibantu</h2>
-        <ol class="capability-list">
-          <li>
-            <span class="cap-num">01</span>
-            <span>
-              <strong>Edukasi kesehatan</strong>
-              <small>Gejala ringan, pertolongan pertama, dan kebiasaan sehari-hari.</small>
-            </span>
-          </li>
-          <li>
-            <span class="cap-num">02</span>
-            <span>
-              <strong>Ringkasan data</strong>
-              <small>Anggota keluarga, riwayat, dan kunjungan terakhir Anda.</small>
-            </span>
-          </li>
-          <li>
-            <span class="cap-num">03</span>
-            <span>
-              <strong>Cari faskes</strong>
-              <small>Puskesmas, klinik, dan rumah sakit dari basis data.</small>
-            </span>
-          </li>
-          <li>
-            <span class="cap-num">04</span>
-            <span>
-              <strong>Panduan API</strong>
-              <small>Alur registrasi, token, CRUD, hingga Swagger.</small>
-            </span>
-          </li>
-        </ol>
-      </section>
-
-      <section class="side-section side-note" aria-labelledby="noteTitle">
-        <h2 id="noteTitle" class="eyebrow">Catatan</h2>
-        <p>Data pribadi hanya dibaca setelah Anda masuk sebagai <strong>PASIEN</strong>. Akun admin mengelola faskes dan tidak melihat data medis.</p>
-        <a class="side-link" href="/api-docs">Dokumentasi API <span aria-hidden="true">→</span></a>
-      </section>
-
-      <p class="side-foot">JejakSehat API<br>Final Project · Pengembangan Web Service</p>
-    </aside>
-
-    <main class="chat-panel">
-      <header class="chat-header">
-        <div class="chat-header__title">
-          <span class="status-mark" aria-hidden="true"></span>
-          <div class="chat-header__text">
-            <strong>JejakSehat Assistant</strong>
-            <small id="authStatus">Mode tamu — login untuk jawaban data pribadi</small>
-          </div>
-        </div>
-        <div class="chat-header__actions">
-          <button type="button" id="loginBtn" class="btn btn--solid">Masuk</button>
-          <button type="button" id="logoutBtn" class="btn btn--ghost hidden">Keluar</button>
-          <button type="button" id="clearBtn" class="btn btn--ghost" title="Hapus percakapan di layar ini dan riwayat chat di server">Bersihkan</button>
-        </div>
-      </header>
-
+    <main class="chat">
       <section id="messages" class="messages" aria-live="polite" aria-label="Percakapan"></section>
 
-      <div class="suggestions-wrap">
-        <span class="suggestions-label">Saran pertanyaan</span>
+      <div class="chat-bottom">
         <div id="suggestions" class="suggestions" aria-label="Saran pertanyaan"></div>
-      </div>
 
-      <form id="chatForm" class="composer" autocomplete="off">
-        <textarea id="messageInput" rows="1" maxlength="500" placeholder="Tulis pertanyaan…" aria-label="Pesan untuk chatbot"></textarea>
-        <button type="submit" id="sendBtn" class="btn btn--send" aria-label="Kirim pesan">
-          <span>Kirim</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </form>
-      <p class="disclaimer">JejakSehat Assistant memberi informasi edukasi, bukan diagnosis medis. Untuk kondisi darurat, hubungi <strong>119</strong> atau IGD terdekat.</p>
+        <form id="chatForm" class="composer" autocomplete="off">
+          <textarea id="messageInput" rows="1" maxlength="500" placeholder="Tulis pertanyaan…" aria-label="Pesan untuk chatbot"></textarea>
+          <button type="submit" id="sendBtn" class="send" aria-label="Kirim pesan">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <p class="disclaimer">Informasi edukasi, bukan diagnosis medis. Kondisi darurat: hubungi <strong>119</strong> atau IGD terdekat.</p>
+      </div>
     </main>
   </div>
 
   <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="modal-card">
       <button type="button" id="closeModalBtn" class="modal-close" aria-label="Tutup">×</button>
-      <p class="eyebrow">Akun JejakSehat</p>
       <h2 id="loginTitle">Masuk sebagai pasien</h2>
-      <p class="modal-desc">Gunakan akun <strong>PASIEN</strong> agar chatbot dapat merangkum data kesehatan Anda. Akun dapat dibuat lewat aplikasi Android atau <code>POST /api/auth/register</code>.</p>
+      <p class="modal-desc">Gunakan akun <strong>PASIEN</strong> agar chatbot bisa merangkum data kesehatan Anda.</p>
       <form id="loginForm">
         <label for="loginEmail">Email</label>
         <input id="loginEmail" name="email" type="email" required placeholder="nama@email.com" autocomplete="email">
         <label for="loginPassword">Password</label>
         <input id="loginPassword" name="password" type="password" required minlength="8" placeholder="Minimal 8 karakter" autocomplete="current-password">
         <p id="loginError" class="form-error hidden" role="alert"></p>
-        <button type="submit" id="loginSubmit" class="btn btn--solid btn--block">Masuk</button>
+        <button type="submit" id="loginSubmit" class="btn btn--primary btn--block">Masuk</button>
       </form>
-      <p class="modal-hint">Akun demo PASIEN: <code>budi@jejaksehat.local</code> · <code>Budi12345</code></p>
+      <p class="modal-hint">Akun demo: <code>budi@jejaksehat.local</code> · <code>Budi12345</code></p>
     </div>
   </div>
 

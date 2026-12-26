@@ -131,10 +131,8 @@
     var welcome = document.createElement("div");
     welcome.className = "welcome";
     welcome.innerHTML =
-      '<p class="welcome__kicker">JejakSehat Assistant</p>' +
-      "<h2>Tanya kesehatan keluarga, baca data Anda, atau pelajari API-nya.</h2>" +
-      '<p class="welcome__lead">Saya menjawab pertanyaan umum tanpa perlu masuk. Setelah masuk sebagai pasien, saya bisa merangkum anggota keluarga, riwayat, kunjungan, dan faskes yang tersimpan di akun Anda.</p>' +
-      '<p class="welcome__hint">Mulai dari salah satu saran di bawah, atau tulis pertanyaan Anda sendiri.</p>';
+      "<h2>Ada yang bisa dibantu?</h2>" +
+      "<p>Tanyakan seputar keluhan ringan, faskes terdekat, atau cara memakai API JejakSehat. Setelah masuk sebagai pasien, saya bisa merangkum data kesehatan keluarga Anda.</p>";
     els.messages.appendChild(welcome);
   }
 
@@ -146,26 +144,13 @@
     var row = document.createElement("div");
     row.className = "msg msg--" + (isUser ? "user" : "assistant");
 
-    var label = document.createElement("span");
-    label.className = "msg__label";
-    label.textContent = isUser ? "Anda" : "JejakSehat Assistant";
-
     var bubble = document.createElement("div");
     bubble.className = "msg__bubble";
     bubble.innerHTML = isUser
       ? "<p>" + escapeHtml(text).replace(/\n/g, "<br>") + "</p>"
       : renderMarkdown(text);
 
-    row.appendChild(label);
     row.appendChild(bubble);
-
-    if (!isUser && meta) {
-      var metaEl = document.createElement("span");
-      metaEl.className = "msg__meta";
-      metaEl.textContent = meta;
-      row.appendChild(metaEl);
-    }
-
     els.messages.appendChild(row);
     scrollToBottom();
     return row;
@@ -176,18 +161,12 @@
     row.className = "msg msg--assistant typing";
     row.id = "typingIndicator";
 
-    var label = document.createElement("span");
-    label.className = "msg__label";
-    label.textContent = "JejakSehat Assistant";
-
     var bubble = document.createElement("div");
     bubble.className = "msg__bubble";
     bubble.setAttribute("aria-label", "Sedang menulis jawaban");
     bubble.innerHTML =
-      '<span class="typing__text">Menulis</span>' +
       '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
 
-    row.appendChild(label);
     row.appendChild(bubble);
     els.messages.appendChild(row);
     scrollToBottom();
@@ -238,6 +217,7 @@
       });
       els.suggestions.appendChild(chip);
     });
+    scrollToBottom();
   }
 
   async function loadSuggestions() {
@@ -270,11 +250,9 @@
 
     if (loggedIn) {
       var label = user.role === "ADMIN" ? "Admin" : "Pasien";
-      els.authStatus.textContent =
-        "Masuk sebagai " + user.nama + " (" + label + ")" +
-        (user.role === "ADMIN" ? " — hanya bisa mencari faskes" : "");
+      els.authStatus.textContent = user.nama + " · " + label;
     } else {
-      els.authStatus.textContent = "Mode tamu — login untuk jawaban data pribadi";
+      els.authStatus.textContent = "Mode tamu";
     }
   }
 
