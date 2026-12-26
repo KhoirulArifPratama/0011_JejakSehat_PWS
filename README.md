@@ -408,9 +408,21 @@ Fokus: menyiapkan proyek, merancang database, membangun autentikasi/otorisasi, C
 
 Rentang commit Minggu 1: `fba39cf` → `084f5ef`.
 
-### Minggu 2 — Swagger, Testing, Chatbot, Deploy & Penyempurnaan
+### Minggu 2 — Swagger, Testing, Chatbot, Deploy & Penyempurnaan (18 commit)
 
-Progress Minggu 2 dicatat di commit terpisah berikutnya.
+Fokus: dokumentasi OpenAPI, fitur bonus chatbot + UI, seeder, pengujian, deploy online, dan penyempurnaan tampilan.
+
+| Fokus | Realisasi | Commit |
+| --- | --- | --- |
+| Dokumentasi Swagger/OpenAPI | `scripts/build-openapi.js`, `docs/openapi.json` (30 operasi, 26 schema, Bearer Auth), `docs/swagger.js` → `/api-docs` & `/openapi.json` | `47c9b78`, `d1a0f1b` |
+| Chatbot JejakSehat Assistant | `services/chatEngine.js`, `llmService.js`, `chatService.js`, `controller/chatController.js`, `routes/chat.js`, `middleware/chatRateLimit.js` | `14b0e49` → `a9f69a8` |
+| UI Chatbot `/chat` | `public/chat.html`, `chat.css`, `chat.js` (login/logout, saran pertanyaan, riwayat, bersihkan riwayat) | `5b76f0c`, `d6026bf` |
+| Entry point, seeder & data demo | `index.js` (lokal + export app untuk Vercel), `seeders/adminSeeder.js`, `seeders/demoSeeder.js` | `5d2ccc9`, `b00b34e` |
+| Testing | Unit/smoke test validasi, keamanan, chatbot, Swagger (33 test) + integration test PostgreSQL (8 skenario) | `dae33f0`, `a43e034` |
+| Dokumentasi & deploy | `README.md` + `docs/` (API, chatbot, deployment, ERD, use case), deploy Supabase + Vercel production, perbaikan inisialisasi Vercel, URL repo & deploy | `1f58d73`, `4b359ad`, `edd6bc6` |
+| Penyempurnaan UI chatbot | 3 iterasi desain editorial kertas & tinta → satu kolom lebih bersih | `81540c2`, `b18f9c4`, `6fb6c25` |
+
+Rentang commit Minggu 2: `47c9b78` → `6fb6c25`. Total 35 commit fitur/docs + commit update progress README (≥25 commit terpenuhi).
 
 ---
 
