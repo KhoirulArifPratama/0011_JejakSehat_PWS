@@ -5,7 +5,17 @@
       "src": "index.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "{models,docs,public}/**"
+        "includeFiles": [
+          "models/**",
+          "docs/**",
+          "public/**",
+          "config/**",
+          "controller/**",
+          "middleware/**",
+          "routes/**",
+          "services/**",
+          "utils/**"
+        ]
       }
     }
   ],
