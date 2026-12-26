@@ -6,10 +6,10 @@ Backend REST API untuk aplikasi kesehatan keluarga **JejakSehat** (kompatibel de
 
 | Tautan | URL |
 | --- | --- |
-| Swagger UI | `/api-docs` |
-| Spesifikasi OpenAPI | `/openapi.json` |
-| Tampilan Chatbot (bonus) | `/chat` |
-| Health check | `/api/health` |
+| Swagger UI | https://0011-jejak-sehat-pws.vercel.app/api-docs |
+| Spesifikasi OpenAPI | https://0011-jejak-sehat-pws.vercel.app/openapi.json |
+| Tampilan Chatbot (bonus) | https://0011-jejak-sehat-pws.vercel.app/chat |
+| Health check | https://0011-jejak-sehat-pws.vercel.app/api/health |
 
 ---
 
@@ -18,7 +18,7 @@ Backend REST API untuk aplikasi kesehatan keluarga **JejakSehat** (kompatibel de
 | Item | Keterangan |
 | --- | --- |
 | Nama | Khoirul Arif Pratama |
-| NIM | `[isi NIM]` |
+| NIM | `20240140011` |
 | Mata Kuliah | Pengembangan Web Service |
 | Nama Repo | `0011_JejakSehat_PWS` (format `4NIMBelakang_NamaProject_PWS`) |
 | Repo GitHub | https://github.com/KhoirulArifPratama/0011_JejakSehat_PWS |
@@ -28,7 +28,7 @@ Backend REST API untuk aplikasi kesehatan keluarga **JejakSehat** (kompatibel de
 | Swagger Online | https://0011-jejak-sehat-pws.vercel.app/api-docs |
 | Chatbot Online | https://0011-jejak-sehat-pws.vercel.app/chat |
 
-> Lengkapi placeholder `[isi NIM]` dan tautan Google Docs ERD/Use Case sebelum pengumpulan.
+> Lengkapi tautan Google Docs ERD & Use Case sebelum pengumpulan.
 
 ---
 
@@ -84,7 +84,7 @@ Kontrak API dipertahankan sama dengan backend asli (MySQL/mysql2) yang telah dim
 Pola **Model – Controller – Routes – Middleware – Service**:
 
 ```
-UCP AKHIR/
+0011_JejakSehat_PWS/
 ├── index.js                 # Entry point Express; export app untuk Vercel
 ├── vercel.json              # Konfigurasi deploy Vercel (@vercel/node)
 ├── schema.sql               # Skema PostgreSQL siap tempel ke Supabase SQL Editor
