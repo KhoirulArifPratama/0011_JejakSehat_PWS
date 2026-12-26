@@ -110,16 +110,48 @@
   }
 
   function renderMarkdown(text) {
-    var safe = escapeHtml(text || "");
-    safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+    var inline = function (line) {
+      var safe = escapeHtml(line);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+    };
 
-    return safe
-      .split(/\n{2,}/)
-      .map(function (block) {
-        return "<p>" + block.replace(/\n/g, "<br>") + "</p>";
-      })
-      .join("");
+    var html = [];
+    var paragraph = [];
+    var list = [];
+
+    function flushParagraph() {
+      if (paragraph.length) {
+        html.push("<p>" + paragraph.join("<br>") + "</p>");
+        paragraph = [];
+      }
+    }
+
+    function flushList() {
+      if (list.length) {
+        html.push("<ul>" + list.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>");
+        list = [];
+      }
+    }
+
+    String(text || "").replace(/\r\n/g, "\n").split("\n").forEach(function (line) {
+      var trimmed = line.trim();
+
+      if (/^[•\-*]\s+/.test(trimmed)) {
+        flushParagraph();
+        list.push(inline(trimmed.replace(/^[•\-*]\s+/, "")));
+      } else if (!trimmed) {
+        flushParagraph();
+        flushList();
+      } else {
+        flushList();
+        paragraph.push(inline(trimmed));
+      }
+    });
+
+    flushParagraph();
+    flushList();
+    return html.join("");
   }
 
   /* ---------- Render pesan ---------- */
@@ -133,12 +165,20 @@
     welcome.innerHTML =
       "<h2>Ada yang bisa dibantu?</h2>" +
       "<p>Tanyakan seputar keluhan ringan, faskes terdekat, atau cara memakai API JejakSehat. Setelah masuk sebagai pasien, saya bisa merangkum data kesehatan keluarga Anda.</p>";
+    welcome.appendChild(els.suggestions);
+    els.suggestions.classList.add("suggestions--welcome");
     els.messages.appendChild(welcome);
   }
 
   function appendMessage(role, text, meta) {
     var welcome = els.messages.querySelector(".welcome");
-    if (welcome) welcome.remove();
+    if (welcome) {
+      if (els.suggestions.classList.contains("suggestions--welcome")) {
+        els.suggestions.classList.remove("suggestions--welcome");
+        els.form.parentNode.insertBefore(els.suggestions, els.form);
+      }
+      welcome.remove();
+    }
 
     var isUser = role === "user";
     var row = document.createElement("div");
@@ -180,12 +220,18 @@
 
   function persistMessages() {
     writeJson(STORAGE_KEYS.messages, state.messages.slice(-100));
+    syncClearButton();
+  }
+
+  function syncClearButton() {
+    els.clearBtn.classList.toggle("hidden", state.messages.length === 0);
   }
 
   function restoreMessages() {
     var stored = readJson(STORAGE_KEYS.messages, []);
     if (!Array.isArray(stored) || !stored.length) {
       renderWelcome();
+      syncClearButton();
       return;
     }
 
@@ -195,12 +241,14 @@
 
     if (!state.messages.length) {
       renderWelcome();
+      syncClearButton();
       return;
     }
 
     state.messages.forEach(function (m) {
       appendMessage(m.role, m.text, m.meta);
     });
+    syncClearButton();
   }
 
   /* ---------- Saran pertanyaan ---------- */
@@ -254,6 +302,7 @@
     } else {
       els.authStatus.textContent = "Mode tamu";
     }
+    els.authStatus.classList.toggle("is-authed", loggedIn);
   }
 
   async function apiRequest(url, options) {

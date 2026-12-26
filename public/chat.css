@@ -94,6 +94,9 @@ body {
 }
 
 .auth-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-right: 6px;
   font-size: 0.78rem;
   color: var(--muted);
@@ -101,6 +104,17 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.auth-status::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.auth-status.is-authed::before { background: var(--accent); }
 
 /* ---------- Tombol ---------- */
 .btn {
@@ -174,26 +188,28 @@ body {
 
 .welcome {
   margin: auto 0;
-  max-width: 540px;
-  padding: 16px 0 28px;
+  max-width: 560px;
+  padding: 12px 0 24px;
 }
 
 .welcome h2 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-family: var(--serif);
-  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .welcome p {
   margin: 0;
-  max-width: 32rem;
-  font-size: 0.95rem;
-  line-height: 1.65;
+  max-width: 33rem;
+  font-size: 0.97rem;
+  line-height: 1.7;
   color: var(--muted);
 }
+
+.welcome .suggestions { margin: 22px 0 0; }
 
 .msg {
   display: flex;
@@ -232,6 +248,16 @@ body {
 .msg__bubble p { margin: 0 0 8px; }
 .msg__bubble p:last-child { margin-bottom: 0; }
 .msg__bubble strong { font-weight: 700; }
+
+.msg__bubble ul {
+  margin: 6px 0 10px;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.msg__bubble li { margin: 3px 0; padding-left: 2px; }
+.msg__bubble li::marker { color: var(--accent); }
+.msg__bubble ul:last-child { margin-bottom: 0; }
 
 .msg__bubble code {
   font-family: var(--mono);
@@ -502,7 +528,7 @@ body {
 
   .messages { padding: 16px 0 6px; }
 
-  .welcome { padding: 12px 0 20px; }
+  .welcome { padding: 8px 0 16px; }
 
   .msg--user .msg__bubble { max-width: 86%; }
 
@@ -517,6 +543,13 @@ body {
   .suggestions::-webkit-scrollbar { display: none; }
 
   .chip { flex: none; }
+
+  .welcome .suggestions {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin: 20px 0 0;
+    padding: 0;
+  }
 
   .disclaimer { margin-top: 8px; }
 }
