@@ -20,15 +20,15 @@ Backend REST API untuk aplikasi kesehatan keluarga **JejakSehat** (kompatibel de
 | Nama | Khoirul Arif Pratama |
 | NIM | `[isi NIM]` |
 | Mata Kuliah | Pengembangan Web Service |
-| Nama Repo (saran format) | `4NIMBelakang_JejakSehat_PWS` — contoh: `0011_JejakSehat_PWS` |
-| Repo GitHub | `https://github.com/<username>/<nama-repo>` <br>_(ganti dengan URL repo final)_ |
+| Nama Repo | `0011_JejakSehat_PWS` (format `4NIMBelakang_NamaProject_PWS`) |
+| Repo GitHub | https://github.com/KhoirulArifPratama/0011_JejakSehat_PWS |
 | ERD (Google Docs) | `GANTI_LINK_GOOGLE_DOCS_ERD` — diagram Mermaid juga tersedia di [docs/ERD.md](docs/ERD.md) |
 | Use Case (Google Docs) | `GANTI_LINK_GOOGLE_DOCS_USE_CASE` — daftar use case di [docs/ERD.md](docs/ERD.md) |
-| Deploy Vercel | `GANTI_URL_VERCEL` — mis. `https://jejaksehat-api.vercel.app` |
-| Swagger Online | `https://<domain-vercel>/api-docs` |
-| Chatbot Online | `https://<domain-vercel>/chat` |
+| Deploy Vercel | https://0011-jejak-sehat-pws.vercel.app |
+| Swagger Online | https://0011-jejak-sehat-pws.vercel.app/api-docs |
+| Chatbot Online | https://0011-jejak-sehat-pws.vercel.app/chat |
 
-> Ganti seluruh placeholder `GANTI_...` sebelum pengumpulan.
+> Lengkapi placeholder `[isi NIM]` dan tautan Google Docs ERD/Use Case sebelum pengumpulan.
 
 ---
 
