@@ -131,12 +131,10 @@
     var welcome = document.createElement("div");
     welcome.className = "welcome";
     welcome.innerHTML =
-      '<div class="welcome__icon" aria-hidden="true">' +
-      '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' +
-      '<path d="M8 9h8M8 13h5"/></svg></div>' +
-      "<h2>Halo, saya JejakSehat Assistant 👋</h2>" +
-      "<p>Tanyakan tips kesehatan, cara memakai API JejakSehat, cari faskes, atau masuk untuk melihat ringkasan data kesehatan Anda.</p>";
+      '<p class="welcome__kicker">JejakSehat Assistant</p>' +
+      "<h2>Tanya kesehatan keluarga, baca data Anda, atau pelajari API-nya.</h2>" +
+      '<p class="welcome__lead">Saya menjawab pertanyaan umum tanpa perlu masuk. Setelah masuk sebagai pasien, saya bisa merangkum anggota keluarga, riwayat, kunjungan, dan faskes yang tersimpan di akun Anda.</p>' +
+      '<p class="welcome__hint">Mulai dari salah satu saran di bawah, atau tulis pertanyaan Anda sendiri.</p>';
     els.messages.appendChild(welcome);
   }
 
@@ -144,34 +142,30 @@
     var welcome = els.messages.querySelector(".welcome");
     if (welcome) welcome.remove();
 
+    var isUser = role === "user";
     var row = document.createElement("div");
-    row.className = "msg msg--" + (role === "user" ? "user" : "assistant");
+    row.className = "msg msg--" + (isUser ? "user" : "assistant");
 
-    var avatar = document.createElement("div");
-    avatar.className = "msg__avatar";
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = role === "user" ? "🧑" : "🩺";
+    var label = document.createElement("span");
+    label.className = "msg__label";
+    label.textContent = isUser ? "Anda" : "JejakSehat Assistant";
 
     var bubble = document.createElement("div");
     bubble.className = "msg__bubble";
+    bubble.innerHTML = isUser
+      ? "<p>" + escapeHtml(text).replace(/\n/g, "<br>") + "</p>"
+      : renderMarkdown(text);
 
-    var content = document.createElement("div");
-    if (role === "user") {
-      content.innerHTML = "<p>" + escapeHtml(text).replace(/\n/g, "<br>") + "</p>";
-    } else {
-      content.innerHTML = renderMarkdown(text);
-    }
-    bubble.appendChild(content);
+    row.appendChild(label);
+    row.appendChild(bubble);
 
-    if (role !== "user" && meta) {
+    if (!isUser && meta) {
       var metaEl = document.createElement("span");
       metaEl.className = "msg__meta";
       metaEl.textContent = meta;
-      bubble.appendChild(metaEl);
+      row.appendChild(metaEl);
     }
 
-    row.appendChild(avatar);
-    row.appendChild(bubble);
     els.messages.appendChild(row);
     scrollToBottom();
     return row;
@@ -181,10 +175,20 @@
     var row = document.createElement("div");
     row.className = "msg msg--assistant typing";
     row.id = "typingIndicator";
-    row.innerHTML =
-      '<div class="msg__avatar" aria-hidden="true">🩺</div>' +
-      '<div class="msg__bubble" aria-label="Sedang mengetik">' +
-      '<span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+
+    var label = document.createElement("span");
+    label.className = "msg__label";
+    label.textContent = "JejakSehat Assistant";
+
+    var bubble = document.createElement("div");
+    bubble.className = "msg__bubble";
+    bubble.setAttribute("aria-label", "Sedang menulis jawaban");
+    bubble.innerHTML =
+      '<span class="typing__text">Menulis</span>' +
+      '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+
+    row.appendChild(label);
+    row.appendChild(bubble);
     els.messages.appendChild(row);
     scrollToBottom();
     return row;
@@ -400,7 +404,7 @@
     clearAuth();
     updateAuthUi();
     await loadSuggestions();
-    addAssistantMessage("Anda sudah keluar. Sekarang saya menjawab dalam mode tamu. Sampai jumpa lagi! 👋", "Mode tamu");
+    addAssistantMessage("Anda sudah keluar. Sekarang saya menjawab dalam mode tamu.", "Mode tamu");
   }
 
   async function handleClear() {
@@ -463,7 +467,7 @@
         return;
       }
 
-      var label = data.source === "llm" ? "JejakSehat Assistant · LLM" : "JejakSehat Assistant";
+      var label = data.source === "llm" ? "Sumber: LLM" : "Sumber: basis aturan";
       addAssistantMessage(data.reply, label);
 
       if (Array.isArray(data.suggestions) && data.suggestions.length) {
