@@ -392,16 +392,25 @@ Panduan langkah demi langkah: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**. Ring
 
 ## 10. Progress Mingguan
 
-| Minggu | Fokus | Realisasi |
+Setiap progress mingguan dicatat di README dan di-commit terpisah (total 35+ commit bertahap, bukan satu push sekaligus).
+
+### Minggu 1 — Fondasi Backend & CRUD Inti (17 commit)
+
+Fokus: menyiapkan proyek, merancang database, membangun autentikasi/otorisasi, CRUD 5 entitas utama, dan routing API.
+
+| Fokus | Realisasi | Commit |
 | --- | --- | --- |
-| **Minggu 1** | Analisis kebutuhan & setup | Mempelajari ketentuan final project & kontrak API JejakSehat (backend + aplikasi Android), memilih stack Express + PostgreSQL + Sequelize, inisialisasi project, `package.json`, `.gitignore`, `.env.example`, `vercel.json`, `.sequelizerc`. |
-| **Minggu 2** | Desain database & model | Merancang 8 tabel berelasi + `schema.sql` PostgreSQL, membuat `config/config.js` (development & production `POSTGRES_URL` + SSL), `config/db.js`, dan 8 model Sequelize beserta asosiasi/kardinalitas. |
-| **Minggu 3** | Autentikasi & keamanan | Implementasi `utils/token.js` (access 15m, refresh 7d, hash SHA-256, validasi secret), `authController` (register, login, refresh, logout, me), middleware `authMiddleware`, `optionalAuth`, `roleMiddleware` (PASIEN/ADMIN). |
-| **Minggu 4** | CRUD entitas utama | Implementasi utilitas validasi dan 5 controller CRUDS: anggota keluarga, riwayat kesehatan, kunjungan, dokumen medis, faskes — lengkap dengan pencarian `q`, filter, validasi, dan isolasi kepemilikan data. |
-| **Minggu 5** | Routing, error handling & keamanan input | Menyusun `routes/api.js`, `asyncRoute`, error handler terpusat, pesan & status HTTP konsisten, pengecekan duplikat faskes case-insensitive, proteksi faskes terpakai, cascade delete. |
-| **Minggu 6** | Dokumentasi Swagger & testing | Generator `docs/openapi.json` (30 operasi, 26 schema, keamanan Bearer), Swagger UI `/api-docs`, unit test validasi/keamanan/chatbot, smoke test Swagger, integration test PostgreSQL end-to-end. |
-| **Minggu 7** | Fitur bonus chatbot + UI | Mesin aturan `chatEngine`, `chatService` (konteks data personal + faskes), `llmService` opsional, `chatController` + `routes/chat` + rate limit, UI chatbot responsif `/chat` (login modal, chips, riwayat). |
-| **Minggu 8 (Final)** | Seeder, deploy & penyempurnaan | Seeder admin & demo, README + `docs/` (API, chatbot, deployment, ERD/use case), validasi `schema.sql` di PostgreSQL, deploy Supabase + Vercel, uji endpoint online. |
+| Setup proyek & konfigurasi | `package.json`, `.gitignore`, `.env.example`, `vercel.json`, `.sequelizerc`, `config/config.js` (DB lokal & production `POSTGRES_URL` + SSL) | `fba39cf`, `27c69ef` |
+| Skema & model database | `schema.sql` (8 tabel berelasi), 8 model Sequelize beserta asosiasi/kardinalitas, `config/db.js` (koneksi & sinkronisasi) | `d0cfa8d` → `96f7fe4` |
+| Autentikasi & keamanan | `utils/validation.js`, `utils/token.js` (access 15 menit, refresh 7 hari, hash SHA-256), `utils/asyncRoute.js`, middleware `authMiddleware`, `optionalAuth`, `roleMiddleware` (PASIEN/ADMIN), `authController` (register, login, refresh, logout, me) | `042eecd`, `09269f2`, `1af360b` |
+| CRUD & pencarian 5 entitas | `anggotaController`, `riwayatController`, `kunjunganController`, `dokumenController`, `faskesController` (CRUDS + filter + isolasi kepemilikan data) | `f645cc4`, `ccdb08a`, `2f8e685`, `082a63b`, `5236dc2` |
+| Routing API & error handling | `routes/api.js` (`/api/auth`, `/api/anggota`, `/api/riwayat`, `/api/kunjungan`, `/api/dokumen`, `/api/faskes`), validasi input, status HTTP, error handler terpusat | `084f5ef` |
+
+Rentang commit Minggu 1: `fba39cf` → `084f5ef`.
+
+### Minggu 2 — Swagger, Testing, Chatbot, Deploy & Penyempurnaan
+
+Progress Minggu 2 dicatat di commit terpisah berikutnya.
 
 ---
 
