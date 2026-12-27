@@ -2,84 +2,8 @@
 
 Backend REST API untuk aplikasi kesehatan keluarga **JejakSehat** (kompatibel dengan aplikasi Android JejakSehat), dilengkapi **Swagger/OpenAPI 3.0.3**, **JWT access + refresh token**, **role-based access control (PASIEN/ADMIN)**, **PostgreSQL + Sequelize**, serta **bonus chatbot JejakSehat Assistant** beserta tampilan UI-nya.
 
-> Stack: Node.js · Express 4 · PostgreSQL · Sequelize 6 · JWT · bcryptjs · Swagger UI · Vercel
 
-| Tautan | URL |
-| --- | --- |
-| Swagger UI | https://0011-jejak-sehat-pws.vercel.app/api-docs |
-| Spesifikasi OpenAPI | https://0011-jejak-sehat-pws.vercel.app/openapi.json |
-| Tampilan Chatbot (bonus) | https://0011-jejak-sehat-pws.vercel.app/chat |
-| Health check | https://0011-jejak-sehat-pws.vercel.app/api/health |
-
----
-
-## 1. Identitas & Tautan Pengumpulan
-
-| Item | Keterangan |
-| --- | --- |
-| Nama | Khoirul Arif Pratama |
-| NIM | `20240140011` |
-| Mata Kuliah | Pengembangan Web Service |
-| Nama Repo | `0011_JejakSehat_PWS` (format `4NIMBelakang_NamaProject_PWS`) |
-| Repo GitHub | https://github.com/KhoirulArifPratama/0011_JejakSehat_PWS |
-| ERD (Google Docs) | `GANTI_LINK_GOOGLE_DOCS_ERD` — diagram Mermaid juga tersedia di [docs/ERD.md](docs/ERD.md) |
-| Use Case (Google Docs) | `GANTI_LINK_GOOGLE_DOCS_USE_CASE` — daftar use case di [docs/ERD.md](docs/ERD.md) |
-| Deploy Vercel | https://0011-jejak-sehat-pws.vercel.app |
-| Swagger Online | https://0011-jejak-sehat-pws.vercel.app/api-docs |
-| Chatbot Online | https://0011-jejak-sehat-pws.vercel.app/chat |
-
-> Lengkapi tautan Google Docs ERD & Use Case sebelum pengumpulan.
-
----
-
-## 2. Fitur
-
-### Fitur Wajib
-- **Autentikasi JWT**
-  - `POST /api/auth/register` — registrasi akun (role otomatis `PASIEN`), password di-hash bcrypt.
-  - `POST /api/auth/login` — mengeluarkan `access_token` (15 menit) dan `refresh_token` (7 hari).
-  - `POST /api/auth/refresh` — memperbarui `access_token` dari refresh token aktif.
-  - `POST /api/auth/logout` — mencabut seluruh refresh token milik pengguna.
-  - `GET /api/auth/me` — profil pengguna yang sedang login.
-  - Refresh token disimpan di database sebagai **hash SHA-256**, dapat dicabut (`revoked`).
-- **Role-Based Access Control**
-  - `PASIEN` — mengelola data medis miliknya sendiri: anggota keluarga, riwayat, kunjungan, dokumen medis. Data pasien lain tidak dapat diakses (dibatasi `user_id`).
-  - `ADMIN` — mengelola faskes (POST/PUT/DELETE). Admin dapat melihat daftar faskes, tetapi **tidak** dapat membaca data medis pasien (403).
-  - Semua role dapat melihat daftar faskes (`GET /api/faskes`).
-- **CRUDS lengkap (Create, Read, Update, Delete, Search)** pada 5 entitas:
-  1. Anggota Keluarga (`/api/anggota`) — pencarian `q`
-  2. Riwayat Kesehatan (`/api/riwayat`) — filter `anggota_id`, `kategori`, pencarian `q`
-  3. Kunjungan (`/api/kunjungan`) — pencarian `q` (diagnosis, nama dokter, nama faskes)
-  4. Dokumen Medis (`/api/dokumen`) — pencarian `q` (judul)
-  5. Faskes (`/api/faskes`) — pencarian `q` (nama/kota), filter `jenis`, kelola khusus ADMIN
-- **Relasi database**: 8 tabel saling berelasi (users, refresh_tokens, anggota_keluarga, riwayat_kesehatan, kunjungan, faskes, dokumen_medis, chat_messages).
-- **Validasi & Error Handling**: validasi input (tanggal, telepon, email, rentang tinggi/berat, enum, MIME & ukuran dokumen, duplikat faskes), HTTP status sesuai kaidah (`400/401/403/404/409/422/429/500/503`), error handler terpusat, pesan error konsisten dengan backend asli.
-- **Konfigurasi**: `dotenv`, seluruh kredensial lewat environment variable, `.env` tidak di-commit.
-- **Dokumentasi**: Swagger UI di `/api-docs` + `docs/openapi.json` (OpenAPI 3.0.3) untuk **seluruh 30 operasi endpoint**, lengkap dengan request/response schema, contoh, dan Bearer Auth.
-- **Unit test, smoke test Swagger, dan integration test** (lihat bagian Testing).
-
-### Fitur Bonus (5–7%): Chatbot + Tampilan Chatbot
-- **JejakSehat Assistant** — chatbot berbahasa Indonesia dengan mesin aturan (rule-based) yang **tetap berfungsi tanpa API key**:
-  - Edukasi kesehatan umum: demam, batuk/pilek, sakit kepala, alergi, maag, diare, hipertensi, diabetes, kolesterol, anemia, asma, tidur & stres, pola makan, olahraga, pertolongan pertama, kesehatan anak & imunisasi, kehamilan, obat, gigi, mata, kulit.
-  - Deteksi kondisi darurat → arahan segera hubungi **119 / IGD**.
-  - Panduan penggunaan API & aplikasi (cara daftar, login, menambah anggota, riwayat, kunjungan, dokumen, faskes admin, Swagger, token).
-  - **Data personal** (dengan token PASIEN): ringkasan data, riwayat alergi/penyakit, kunjungan terakhir.
-  - **Pencarian faskes** dari database (mis. "Cari faskes di Bandung").
-- **UI Chatbot** di `/chat` — desain responsif hijau–teal, saran pertanyaan (quick chips), indikator mengetik, render markdown aman, form login/logout, simpan percakapan & sesi di `localStorage`, tombol bersihkan riwayat, tautan ke Swagger.
-- **Riwayat chat** disimpan di tabel `chat_messages` (best effort) + endpoint `GET/DELETE /api/chat/history` untuk pengguna login.
-- **Rate limiting** pesan chatbot per IP (default 30/menit, env `CHAT_RATE_LIMIT_MAX`).
-- **Integrasi LLM opsional** (OpenAI-compatible) melalui env `CHAT_LLM_*` sebagai fallback pertanyaan umum di luar basis aturan; jika gagal/kosong otomatis kembali ke rule-based.
-- Detail lengkap: [docs/CHATBOT.md](docs/CHATBOT.md).
-
-### Kompatibilitas dengan Aplikasi Android JejakSehat
-Kontrak API dipertahankan sama dengan backend asli (MySQL/mysql2) yang telah dimigrasikan ke PostgreSQL/Sequelize:
-- Endpoint, field JSON (`access_token`, `refresh_token`, `anggota_nama`, `faskes_nama`, `faskes_alamat`, `berat_kg` sebagai angka, dll.), aturan role, dan pesan error utama sama.
-- Akun demo untuk mencoba: `admin@jejaksehat.local` / `Admin12345` (ADMIN) dan `budi@jejaksehat.local` / `Budi12345` (PASIEN) setelah menjalankan `npm run seed:demo`.
-- Aplikasi Android tetap memakai base URL `/api` seperti semula.
-
----
-
-## 3. Arsitektur & Struktur Folder
+## Arsitektur & Struktur Folder
 
 Pola **Model – Controller – Routes – Middleware – Service**:
 
@@ -173,7 +97,7 @@ Pola **Model – Controller – Routes – Middleware – Service**:
 
 ---
 
-## 5. Skema Database & Relasi
+## Skema Database & Relasi
 
 8 tabel: `users`, `refresh_tokens`, `anggota_keluarga`, `riwayat_kesehatan`, `kunjungan`, `faskes`, `dokumen_medis`, `chat_messages`.
 
@@ -196,7 +120,7 @@ Detail atribut, ERD Mermaid, dan Use Case: **[docs/ERD.md](docs/ERD.md)**. Skema
 
 ---
 
-## 6. Cara Menjalankan Lokal
+## Cara Menjalankan Lokal
 
 Prasyarat: Node.js ≥ 18, npm, PostgreSQL (lokal atau Supabase).
 
@@ -253,7 +177,7 @@ Server berjalan di `http://localhost:3000` (ubah `PORT` di `.env`):
 
 ---
 
-## 7. Testing
+## Testing
 
 ```bash
 # Unit test validasi, keamanan token/rate limit, chatbot, dan smoke test OpenAPI/Swagger
@@ -279,7 +203,7 @@ npm run docs:build
 
 ---
 
-## 8. Cara Memakai API
+## Cara Memakai API
 
 Base URL lokal: `http://localhost:3000/api` (di Vercel: `https://<domain>/api`). Semua body & respons berformat JSON. Endpoint terproteksi memerlukan header `Authorization: Bearer <access_token>`.
 
@@ -372,7 +296,7 @@ Contoh pesan validasi penting: `Nama minimal 3 karakter, email valid, dan passwo
 
 ---
 
-## 9. Deploy ke Vercel + Supabase (Ringkas)
+## Deploy ke Vercel + Supabase (Ringkas)
 
 Panduan langkah demi langkah: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**. Ringkasnya:
 
