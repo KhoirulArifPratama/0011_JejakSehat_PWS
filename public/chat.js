@@ -21,16 +21,28 @@
     clearBtn: document.getElementById("clearBtn"),
     modal: document.getElementById("loginModal"),
     closeModalBtn: document.getElementById("closeModalBtn"),
+    authTitle: document.getElementById("authTitle"),
+    authDesc: document.getElementById("authDesc"),
     loginForm: document.getElementById("loginForm"),
     loginEmail: document.getElementById("loginEmail"),
     loginPassword: document.getElementById("loginPassword"),
     loginError: document.getElementById("loginError"),
-    loginSubmit: document.getElementById("loginSubmit")
+    loginSubmit: document.getElementById("loginSubmit"),
+    registerForm: document.getElementById("registerForm"),
+    registerName: document.getElementById("registerName"),
+    registerEmail: document.getElementById("registerEmail"),
+    registerPassword: document.getElementById("registerPassword"),
+    registerError: document.getElementById("registerError"),
+    registerSubmit: document.getElementById("registerSubmit"),
+    switchText: document.getElementById("switchText"),
+    switchAuthBtn: document.getElementById("switchAuthBtn"),
+    loginHint: document.getElementById("loginHint")
   };
 
   var state = {
     messages: [],
-    sending: false
+    sending: false,
+    authMode: "login"
   };
 
   /* ---------- Penyimpanan lokal ---------- */
@@ -356,15 +368,48 @@
     updateAuthUi();
   }
 
-  function openModal() {
+  function setAuthMode(mode) {
+    var isRegister = mode === "register";
+    state.authMode = isRegister ? "register" : "login";
+
+    els.loginForm.classList.toggle("hidden", isRegister);
+    els.registerForm.classList.toggle("hidden", !isRegister);
     els.loginError.classList.add("hidden");
+    els.registerError.classList.add("hidden");
+
+    els.authTitle.textContent = isRegister ? "Daftar akun pasien" : "Masuk sebagai pasien";
+    els.authDesc.innerHTML = isRegister
+      ? "Buat akun <strong>PASIEN</strong> baru agar chatbot bisa merangkum data kesehatan Anda."
+      : "Gunakan akun <strong>PASIEN</strong> agar chatbot bisa merangkum data kesehatan Anda.";
+    els.switchText.textContent = isRegister ? "Sudah punya akun?" : "Belum punya akun?";
+    els.switchAuthBtn.textContent = isRegister ? "Masuk" : "Daftar";
+    els.loginHint.classList.toggle("hidden", isRegister);
+
     els.loginForm.reset();
+    els.registerForm.reset();
+  }
+
+  function openModal() {
+    setAuthMode("login");
     els.modal.classList.remove("hidden");
     setTimeout(function () { els.loginEmail.focus(); }, 30);
   }
 
   function closeModal() {
     els.modal.classList.add("hidden");
+  }
+
+  function focusAuthField() {
+    if (state.authMode === "register") {
+      els.registerName.focus();
+    } else {
+      els.loginEmail.focus();
+    }
+  }
+
+  function showFormError(el, message) {
+    el.textContent = message;
+    el.classList.remove("hidden");
   }
 
   async function handleLogin(event) {
@@ -413,6 +458,78 @@
     } finally {
       els.loginSubmit.disabled = false;
       els.loginSubmit.textContent = "Masuk";
+    }
+  }
+
+  async function handleRegister(event) {
+    event.preventDefault();
+    els.registerError.classList.add("hidden");
+
+    var nama = els.registerName.value.trim();
+    var email = els.registerEmail.value.trim();
+    var password = els.registerPassword.value;
+
+    if (nama.length < 3) {
+      showFormError(els.registerError, "Nama minimal 3 karakter.");
+      els.registerName.focus();
+      return;
+    }
+    if (!email) {
+      showFormError(els.registerError, "Email wajib diisi.");
+      els.registerEmail.focus();
+      return;
+    }
+    if (password.length < 8) {
+      showFormError(els.registerError, "Password minimal 8 karakter.");
+      els.registerPassword.focus();
+      return;
+    }
+
+    els.registerSubmit.disabled = true;
+    els.registerSubmit.textContent = "Mendaftar...";
+
+    try {
+      var response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nama: nama, email: email, password: password })
+      });
+      var data = await response.json().catch(function () { return {}; });
+
+      if (!response.ok) {
+        showFormError(els.registerError, data.message || "Pendaftaran gagal. Coba lagi.");
+        return;
+      }
+
+      // Akun dibuat (201) → langsung login agar pengguna tidak mengetik ulang.
+      var loginRes = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: password })
+      });
+      var loginData = await loginRes.json().catch(function () { return {}; });
+
+      if (!loginRes.ok) {
+        setAuthMode("login");
+        els.loginEmail.value = email;
+        showFormError(els.loginError, "Akun berhasil dibuat. Silakan masuk.");
+        els.loginEmail.focus();
+        return;
+      }
+
+      saveAuth(loginData);
+      updateAuthUi();
+      closeModal();
+      await loadSuggestions();
+      addAssistantMessage(
+        "Akun berhasil dibuat. Selamat datang, **" + (loginData.user ? loginData.user.nama : nama) + "**! Sekarang Anda bisa bertanya \"Ringkasan data saya\", \"Riwayat alergi saya\", atau \"Kunjungan terakhir saya\".",
+        "Sesi pasien"
+      );
+    } catch (error) {
+      showFormError(els.registerError, "Tidak dapat terhubung ke server. Coba lagi.");
+    } finally {
+      els.registerSubmit.disabled = false;
+      els.registerSubmit.textContent = "Daftar";
     }
   }
 
@@ -540,6 +657,11 @@
     if (event.key === "Escape") closeModal();
   });
   els.loginForm.addEventListener("submit", handleLogin);
+  els.registerForm.addEventListener("submit", handleRegister);
+  els.switchAuthBtn.addEventListener("click", function () {
+    setAuthMode(state.authMode === "register" ? "login" : "register");
+    focusAuthField();
+  });
   els.logoutBtn.addEventListener("click", handleLogout);
   els.clearBtn.addEventListener("click", handleClear);
 

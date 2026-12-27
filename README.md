@@ -1,7 +1,5 @@
 # JejakSehat API — Progress Mingguan
 
-Seluruh waktu commit dan push memakai WIB (UTC+7).
-
 ## Minggu 1 — Fondasi Backend & CRUD Inti (17 commit, 14–20 Desember 2026)
 
 | Fokus | Hasil | Commit |
@@ -24,7 +22,7 @@ Rentang commit Minggu 1: `d86f4f7` (14 Des 2026, 19.42 WIB) → `419500a` (20 De
 | Sab, 19 Des | 19.12–21.08 (3 commit: `19f7509` → `0cca8da`) | 21.30–22.00 |
 | Min, 20 Des | 20.14 (1 commit: `419500a`) | 20.45–21.15 |
 
-## Minggu 2 — Swagger, Testing, Chatbot, Deploy & Penyempurnaan (27 commit, 21–27 Desember 2026)
+## Minggu 2 — Swagger, Testing, Chatbot, Deploy & Penyempurnaan (28 commit, 21–27 Desember 2026)
 
 | Fokus | Hasil | Commit |
 | --- | --- | --- |
@@ -35,9 +33,10 @@ Rentang commit Minggu 1: `d86f4f7` (14 Des 2026, 19.42 WIB) → `419500a` (20 De
 | Testing | Unit/smoke test validasi, keamanan, chatbot, Swagger (33 test) + integration test PostgreSQL (8 skenario) | `10d9b56`, `ca67ae0` |
 | Dokumentasi & deploy | `README.md` + `docs/` (API, chatbot, deployment, ERD, use case), deploy Supabase + Vercel production, perbaikan inisialisasi Vercel, URL repo & deploy | `8db2347`, `68277fc`, `c5ca3e3` |
 | Penyempurnaan UI chatbot | 3 iterasi desain editorial kertas & tinta → satu kolom lebih bersih | `ae27223`, `840f406`, `54243bc` |
-| Finalisasi README | NIM & struktur repo, progress minggu 1, progress minggu 2, ringkasan, rentang commit, commit README akhir | `1b4da00` → `345d1cb`, commit terakhir |
+| Finalisasi README | NIM & struktur repo, progress minggu 1, progress minggu 2, ringkasan, rentang commit, commit README akhir | `1b4da00` → `345d1cb` |
+| Pemulihan fitur register chatbot | Form pendaftaran akun pasien di modal `/chat` (`POST /api/auth/register`, langsung login setelah berhasil) | commit terakhir |
 
-Rentang commit Minggu 2: `688504e` (21 Des 2026, 19.28 WIB) → commit terakhir `docs(readme): isi README progres minggu 1 dan minggu 2` (27 Des 2026, 21.54 WIB).
+Rentang commit Minggu 2: `688504e` (21 Des 2026, 19.28 WIB) → commit terakhir (27 Des 2026, 22.08 WIB).
 
 | Tanggal (2026) | Commit (WIB) | Push malam (WIB) |
 | --- | --- | --- |
@@ -47,6 +46,4 @@ Rentang commit Minggu 2: `688504e` (21 Des 2026, 19.28 WIB) → commit terakhir 
 | Kam, 24 Des | 19.18–20.48 (3 commit: `479e40a`, `3566536`, `10d9b56`) | 21.10–21.40 |
 | Jum, 25 Des | 20.07–21.14 (2 commit: `ca67ae0`, `8db2347`) | 21.35–22.05 |
 | Sab, 26 Des | 19.08–22.12 (8 commit: `68277fc` → `866058a`) | 22.30–23.00 |
-| Min, 27 Des | 19.22–21.54 (6 commit: `d5da19b` → commit terakhir) | 22.15–22.45 |
-
-Total 44 commit (17 commit Minggu 1 + 27 commit Minggu 2) dalam rentang 14–27 Desember 2026, dengan push malam hari pukul 20.45–23.00 WIB (≥25 commit terpenuhi).
+| Min, 27 Des | 19.22–22.08 (7 commit: `d5da19b` → commit terakhir) | 22.15–22.45 |
