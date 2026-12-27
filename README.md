@@ -24,6 +24,6 @@ Rentang commit Minggu 1: `fba39cf` → `084f5ef`.
 | Dokumentasi & deploy | `README.md` + `docs/` (API, chatbot, deployment, ERD, use case), deploy Supabase + Vercel production, perbaikan inisialisasi Vercel, URL repo & deploy | `1f58d73`, `4b359ad`, `edd6bc6` |
 | Penyempurnaan UI chatbot | 3 iterasi desain editorial kertas & tinta → satu kolom lebih bersih | `81540c2`, `b18f9c4`, `6fb6c25` |
 
-Rentang commit Minggu 2: `47c9b78` → `6fb6c25`.
 
-Total 40 commit pengembangan + update README ini (≥25 commit terpenuhi).
+
+
